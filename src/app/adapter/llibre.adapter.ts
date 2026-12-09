@@ -19,7 +19,7 @@ function numeroSegur(valor: unknown, perDefecte = 0): number {
 }
 
 export function adaptarLlibreApi(llibreApi: LlibreApiResponse): Llibre {
-  return {
+  return { 
     id: String(llibreApi.id),
     titol: llibreApi.titol || '',
     descripcioBreu: llibreApi.descripcioBreu || '',
