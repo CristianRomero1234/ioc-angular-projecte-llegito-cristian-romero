@@ -16,6 +16,7 @@ export interface LlibreApiResponse {
   categoria: string;
   numeroPagines: number;
   destacat?: boolean;
+  dataAdquisicio: Date;
   imatge: string;
 }
 

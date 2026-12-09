@@ -27,7 +27,7 @@ export function adaptarLlibreApi(llibreApi: LlibreApiResponse): Llibre {
     numeroPagines: numeroSegur(llibreApi.numeroPagines),
     isDestacat: llibreApi.destacat || false,
     imatge: llibreApi.imatge || IMATGE_PER_DEFECTE,
-    dataAdquisicio: new Date(),
+    dataAdquisicio: llibreApi.dataAdquisicio || new Date(),
   };
 }
 
@@ -56,5 +56,6 @@ export function llibreBuit(): Llibre {
      numeroPagines: Number(nou.numeroPagines) || 0,
      imatge: `https://placehold.co/300x200?text=${encodeURIComponent(nou.titol.trim())}`,
      destacat: false,  
+     dataAdquisicio: new Date()
    };
  }
