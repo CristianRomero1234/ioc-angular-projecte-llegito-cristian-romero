@@ -1,0 +1,9 @@
+<section class="estadistiques">
+  <h2>Resum del catàleg</h2>
+  <p>Elements: <strong>{{ elements.length }}</strong> </p>
+  <ul>
+    @for (fila of perCategoria; track fila.categoria) {
+      <li>{{ fila.categoria }}: {{ fila.total }}</li>
+    }
+  </ul>
+</section>

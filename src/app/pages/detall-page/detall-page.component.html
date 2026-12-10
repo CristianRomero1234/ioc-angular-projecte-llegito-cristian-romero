@@ -1,0 +1,33 @@
+@if (estat().carregant) {
+<p role="status">Carregant element...</p>
+} @else if (estat().element; as element) {
+<article class="detall">
+    <header class="detall-capcalera">
+        <h2>{{ element.titol }}</h2>
+        <span class="categoria">{{ element.categoria }}</span>
+    </header>
+
+    <nav class="pestanyes" aria-label="Seccions del detall">
+        <a [routerLink]="[]" [queryParams]="{ tab: 'descripcio' }" queryParamsHandling="merge"
+            [class.activa]="pestanya() === 'descripcio'">Descripció</a>
+
+    </nav>
+
+    @switch (pestanya()) {
+    @default {
+    <img [src]="element.imatge" [alt]="element.titol">
+    <p>{{ element.descripcioBreu }}</p>
+    }
+    }
+
+    <div class="accions">
+        <button type="button" class="secundari" (click)="tornaAlCataleg()">Torna al catàleg</button>
+    </div>
+</article>
+} @else {
+<section class="detall">
+    <h2>Element no trobat</h2>
+    <p>{{ estat().error }}</p>
+    <a routerLink="/cataleg">Torna al catàleg</a>
+</section>
+}

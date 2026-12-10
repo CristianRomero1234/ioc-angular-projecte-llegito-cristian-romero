@@ -1,10 +1,10 @@
 <div class="cataleg-page">
     <header class="page-header">
-        <h1>Catàleg d'Elements</h1>
-        <p class="subtitle">Components electrònics i material de prototipatge</p>
+        <h1>Llegito</h1>
+        <p class="subtitle">Llibres llegits, per llegir i desitjats</p>
     </header>
 
-    <app-formulari-cerca (cercaEnviada)="onCerca($event)" />
+    <app-formulari-cerca [valorsInicials]="criterisInicials" (cercaEnviada)="onCerca($event)" />
 
     @switch (llibreService.estat().estat) {
     @case ('inicial') {
@@ -29,7 +29,7 @@
     </div>
     }
 
-    @case ('exit') {
+    <!-- @case ('exit') {
     <div class="estat-exit">
         <div class="elements-grid">
             @for (element of llibreService.estat().elements; track element.id) {
@@ -51,6 +51,8 @@
                         <span class="element-dataAdquisicio">{{ element.dataAdquisicio | date:'dd/MM/yyyy' }}</span>
                     </div>
                 </div>
+                <button type="button" (click)="veureDetall(element)">Veure detall
+                </button>
             </article>
             } @empty {
             <div class="sense-resultats" role="status">
@@ -59,6 +61,11 @@
             }
         </div>
     </div>
+    } -->
+
+
+    @case ('exit') {
+    <app-llista-elements [elements]="llibreService.estat().elements" (selecciona)="veureDetall($event)" />
     }
     }
     <app-formulari-nou-element />

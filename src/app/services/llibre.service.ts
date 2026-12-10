@@ -2,7 +2,12 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Service, inject, signal } from '@angular/core';
 import { Observable, Subject, catchError, map, of, switchMap, tap } from 'rxjs';
 
-import { adaptarLlibreApi, adaptarLlibresApi, llibreBuit, prepararLlibreApi } from '../adapter/llibre.adapter';
+import {
+  adaptarLlibreApi,
+  adaptarLlibresApi,
+  llibreBuit,
+  prepararLlibreApi,
+} from '../adapter/llibre.adapter';
 import { Llibre, LlibreApiResponse, EstatLlibres, NouElement } from '../models/llibre/llibre.model';
 import { environment } from '../../environments/environment';
 
@@ -106,5 +111,9 @@ export class LlibreService {
       default:
         return `Error inesperat (${error.status}): ${error.message}`;
     }
+  }
+
+  obtenirPerId(id: string): Observable<Llibre> {
+    return this.http.get<LlibreApiResponse>(`${this.apiUrl}/${id}`).pipe(map(adaptarLlibreApi));
   }
 }

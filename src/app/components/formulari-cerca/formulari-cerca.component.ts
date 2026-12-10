@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { CriterisCerca, LlibreService } from '../../services/llibre.service';
@@ -16,6 +16,12 @@ import { CercaDesada } from '../../models/llibre/llibre.model';
 export class FormulariCercaComponent {
   private readonly llibreService = inject(LlibreService);
   readonly historial = inject(HistorialCerquesService);
+
+  @Input() set valorsInicials(criteris: CriterisCerca | undefined) {
+  if (criteris) {
+    this.formulari.patchValue(criteris, { emitEvent: false });
+  }
+}
 
   @Output() cercaEnviada = new EventEmitter<CriterisCerca>();
 

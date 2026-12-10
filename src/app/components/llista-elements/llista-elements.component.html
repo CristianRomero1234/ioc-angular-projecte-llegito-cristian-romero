@@ -1,0 +1,16 @@
+<p class="resum">{{ elements.length }} elements</p>
+
+<cdk-virtual-scroll-viewport [itemSize]="alcadaFila" class="viewport" aria-label="Llistat d'elements">
+  <article *cdkVirtualFor="let element of elements; trackBy: trackById" class="fila">
+    <img [src]="element.imatge" [alt]="" width="72" height="72">
+    <div class="info">
+      <h3>{{ element.titol }}</h3>
+      <p>{{ element.categoria }} · {{ element.numeroPagines }} pgs </p>
+    </div>
+    <button type="button" (click)="selecciona.emit(element)">Veure detall</button>
+  </article>
+</cdk-virtual-scroll-viewport>
+
+@if (elements.length === 0) {
+  <p class="buit" role="status">No s'ha trobat cap element amb aquests criteris.</p>
+}
